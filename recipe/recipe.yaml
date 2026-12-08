@@ -1,6 +1,6 @@
 context:
   name: airflow-laminar
-  version: "1.20.0"
+  version: "1.20.1"
 
 package:
   name: ${{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/a/airflow-laminar/airflow_laminar-${{ version }}.tar.gz
-  sha256: df7e3acb049d0c5c6f67b94c1323f6b990895678c56207f64fbd53986300ff9b
+  sha256: 76104efa24603f839b26e2da5c44087a895fb460c052ff2b53bc63a5631c1f08
 
 build:
   number: 0
@@ -28,7 +28,7 @@ requirements:
     - airflow-cron >=0.1.2,<0.2
     - airflow-ha >=1.6.7,<1.7
     - airflow-nomad >=0.2.1,<0.3
-    - airflow-priority >=1.6.3,<1.7
+    - airflow-priority >=1.6.3,<1.8
     - airflow-pydantic >=1.7.1,<1.8
     - airflow-supervisor >=1.13.0,<1.14
     - cron-pydantic >=0.1.1,<0.2
