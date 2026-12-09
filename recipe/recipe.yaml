@@ -1,6 +1,6 @@
 context:
   name: airflow-laminar
-  version: "1.20.1"
+  version: "1.20.2"
 
 package:
   name: ${{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/a/airflow-laminar/airflow_laminar-${{ version }}.tar.gz
-  sha256: 76104efa24603f839b26e2da5c44087a895fb460c052ff2b53bc63a5631c1f08
+  sha256: 30f74732e05c6c7aecfa3d6514906ac3ce2b6fe181b6d57a58271e8829690176
 
 build:
   number: 0
