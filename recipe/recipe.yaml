@@ -1,6 +1,6 @@
 context:
   name: airflow-laminar
-  version: "1.20.3"
+  version: "1.20.5"
 
 package:
   name: ${{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/a/airflow-laminar/airflow_laminar-${{ version }}.tar.gz
-  sha256: f63356dde3ce4e9ae3b01b80be1484217b335f19f8f0effb8b6db22d9e0f58fa
+  sha256: ab3832eb43551499c81795c0edcd8667ac4833b0a67a04f9b2bbcc0a442ce763
 
 build:
   number: 0
@@ -26,11 +26,16 @@ requirements:
     - airflow-common >=0.7.10,<0.8
     - airflow-config >=1.13.0,<1.14
     - airflow-cron >=0.1.2,<0.2
-    - airflow-ha >=1.6.7,<1.7
+    - airflow-ha >=1.6.7,<1.8
     - airflow-nomad >=0.2.1,<0.3
     - airflow-priority >=1.6.3,<1.8
     - airflow-pydantic >=1.7.1,<1.9
-    - airflow-supervisor >=1.13.0,<1.14
+    - airflow-supervisor >=1.13.0,<1.15
+    # Dependencies of airflow-pydantic's laminar extra.
+    - apache-airflow >=2.8,<3.5
+    - apache-airflow-providers-smtp
+    - apache-airflow-providers-ssh
+    - apache-airflow-providers-standard
     - cron-pydantic >=0.1.1,<0.2
     - nomad-pydantic >=0.2.1,<0.3
     - supervisor-pydantic >=1.5.2,<1.6
@@ -39,6 +44,7 @@ tests:
   - python:
       imports:
         - airflow_laminar
+        - airflow_pydantic
       pip_check: true
       python_version:
         - ${{ python_min }}.*
