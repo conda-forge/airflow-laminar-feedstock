@@ -31,6 +31,11 @@ requirements:
     - airflow-priority >=1.6.3,<1.8
     - airflow-pydantic >=1.7.1,<1.9
     - airflow-supervisor >=1.13.0,<1.15
+    # Dependencies of airflow-pydantic's laminar extra.
+    - apache-airflow >=2.8,<3.5
+    - apache-airflow-providers-smtp
+    - apache-airflow-providers-ssh
+    - apache-airflow-providers-standard
     - cron-pydantic >=0.1.1,<0.2
     - nomad-pydantic >=0.2.1,<0.3
     - supervisor-pydantic >=1.5.2,<1.6
@@ -39,6 +44,7 @@ tests:
   - python:
       imports:
         - airflow_laminar
+        - airflow_pydantic
       pip_check: true
       python_version:
         - ${{ python_min }}.*
